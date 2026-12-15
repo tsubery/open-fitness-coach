@@ -1,5 +1,6 @@
 import base64
 import json
+import os
 import random
 import sys
 import unittest
@@ -9,6 +10,9 @@ from pathlib import Path
 try:
     import jsonschema
 except ImportError:
+    # CI sets REQUIRE_SCHEMA_TESTS so a broken install fails instead of silently skipping.
+    if os.environ.get("REQUIRE_SCHEMA_TESTS"):
+        raise
     jsonschema = None
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -93,7 +97,7 @@ class HomefolderLinkTests(unittest.TestCase):
     def grants(self, **kwargs):
         encoded = homefolder_link.link(**kwargs).split("request=template.", 1)[1]
         payload = json.loads(base64.urlsafe_b64decode(encoded + "=" * (-len(encoded) % 4)))
-        return {g["topic"]: g for g in payload["grants"]}
+        return {g["folder"]: g for g in payload["grants"]}
 
     def test_reads_all_fitness_data_and_manages_coach_data(self):
         grants = self.grants()
@@ -104,6 +108,20 @@ class HomefolderLinkTests(unittest.TestCase):
 
     def test_prefix(self):
         self.assertEqual(set(self.grants(prefix="health")), {"health", "health/coach"})
+
+    def test_readme_link_is_current(self):
+        self.assertIn(homefolder_link.link(), (ROOT / "README.md").read_text())
+
+    def test_payload_matches_homefolder_template(self):
+        encoded = homefolder_link.link().split("request=template.", 1)[1]
+        payload = json.loads(base64.urlsafe_b64decode(encoded + "=" * (-len(encoded) % 4)))
+        self.assertEqual(set(payload), {"name", "grants"})
+        self.assertRegex(payload["name"], r"^[A-Za-z0-9 .,:;_/()\[\]@#&+'-]{1,120}$")
+        self.assertLessEqual(len("template." + encoded), 6000)
+        operations = {"list", "describe", "read", "create", "update", "delete", "manage_folder"}
+        for grant in payload["grants"]:
+            self.assertEqual(set(grant), {"folder", "scope", "operations"})
+            self.assertLessEqual(set(grant["operations"]), operations)
 
 
 @unittest.skipIf(jsonschema is None, "pip install jsonschema to validate examples")

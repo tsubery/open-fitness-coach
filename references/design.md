@@ -17,7 +17,7 @@ fitness/
   daily-summaries/YYYY-MM-DD.json         written by a wearable exporter, read-only to the coach
 ```
 
-Each directory is a separate topic with a fixed name, so a producer can be granted access to its own topic only and grants never need renewing as data accumulates. Schemas are in `assets/schemas`; every document carries `schema_version`. Extra fields are allowed for extensions, and missing values are unknown, never zero.
+Each directory has a fixed name and maps to a Homefolder folder, so a producer can be granted access to its own folders only and grants never need renewing as data accumulates. Schemas are in `assets/schemas`; every document carries `schema_version`. Extra fields are allowed for extensions, and missing values are unknown, never zero.
 
 ## IDs and history
 IDs are lowercase kebab-case and never change; renaming an exercise changes `name` only. Each logged set copies the exercise name so old logs stay readable after a rename. When an exercise was last performed is derived from logged sets, not stored on the exercise.

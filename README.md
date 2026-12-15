@@ -19,16 +19,17 @@ python -m unittest discover -s tests -v
 Local files are the default. Wearables are optional; see [integration](references/integration.md). The examples are for illustration purposes only.
 
 ### Homefolder
-[Homefolder](https://homefolder.ai/) serves the same files over MCP, so you can log sets from a phone chat app mid-workout.
+[Homefolder](https://homefolder.ai/) serves the same files over MCP, so you can log sets from a phone chat app mid-workout. Connect it to your assistant in either of two ways:
 
-1. **[Approve a token for the coach](https://homefolder.ai/dashboard/permissions/request?request=template.eyJuYW1lIjoiT3BlbiBGaXRuZXNzIENvYWNoIiwiZ3JhbnRzIjpbeyJ0b3BpYyI6ImZpdG5lc3MiLCJzY29wZSI6InN1YnRyZWUiLCJvcGVyYXRpb25zIjpbImxpc3QiLCJkZXNjcmliZSIsInJlYWQiXX0seyJ0b3BpYyI6ImZpdG5lc3MvY29hY2giLCJzY29wZSI6InN1YnRyZWUiLCJvcGVyYXRpb25zIjpbImxpc3QiLCJkZXNjcmliZSIsInJlYWQiLCJjcmVhdGUiLCJ1cGRhdGUiLCJkZWxldGUiLCJtYW5hZ2VfdG9waWMiXX1dfQ)** on Homefolder. It shows the token once.
-2. Add your tenant's MCP endpoint (e.g. `https://you.homefolder.ai/mcp`) to your assistant with the token. In Claude Code:
-   ```sh
-   claude mcp add --transport http homefolder https://you.homefolder.ai/mcp --header "Authorization: Bearer $HOMEFOLDER_TOKEN"
-   ```
-3. Tell the coach to use Homefolder for storage.
+- **OAuth:** add your tenant's MCP endpoint, e.g. `https://you.homefolder.ai/mcp`, as a custom connector in Claude, ChatGPT or another MCP client. The client opens a browser to sign in and approve access.
+- **Token:** **[approve a token for the coach](https://homefolder.ai/dashboard/permissions/request?request=template.eyJuYW1lIjoiT3BlbiBGaXRuZXNzIENvYWNoIiwiZ3JhbnRzIjpbeyJmb2xkZXIiOiJmaXRuZXNzIiwic2NvcGUiOiJzdWJ0cmVlIiwib3BlcmF0aW9ucyI6WyJsaXN0IiwiZGVzY3JpYmUiLCJyZWFkIl19LHsiZm9sZGVyIjoiZml0bmVzcy9jb2FjaCIsInNjb3BlIjoic3VidHJlZSIsIm9wZXJhdGlvbnMiOlsibGlzdCIsImRlc2NyaWJlIiwicmVhZCIsImNyZWF0ZSIsInVwZGF0ZSIsImRlbGV0ZSIsIm1hbmFnZV9mb2xkZXIiXX1dfQ)**. Homefolder shows the token and your tenant origin once. Then add the endpoint with the token as a header; in Claude Code:
+  ```sh
+  claude mcp add --transport http homefolder https://you.homefolder.ai/mcp --header "Authorization: Bearer $HOMEFOLDER_TOKEN"
+  ```
 
-The link asks for read access to everything under `fitness`, so the coach can use data from [garmin-export](https://github.com/tsubery/garmin-export) or any other exporter, and full access to `fitness/coach`, where it keeps its own records. Wearable exporters keep their own tokens, which can't read your workouts. To keep fitness data under another parent topic, generate a link that matches:
+Then tell the coach to use Homefolder for storage. On first use it creates its folders under `fitness/coach` and installs the schemas from `assets/schemas`, so Homefolder rejects malformed records.
+
+The coach needs read access to everything under `fitness`, so it can use data from [garmin-export](https://github.com/tsubery/garmin-export) or any other exporter, and full access to `fitness/coach`, where it keeps its own records. The token link asks for exactly that; with OAuth, approve the same. Wearable exporters keep their own tokens, which can't read your workouts. To keep fitness data under another parent folder, generate a matching link:
 
 ```sh
 python scripts/homefolder_link.py --prefix health

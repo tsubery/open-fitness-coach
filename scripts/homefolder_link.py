@@ -6,13 +6,13 @@ import json
 
 REQUEST_URL = "https://homefolder.ai/dashboard/permissions/request?request=template."
 READ_OPERATIONS = ["list", "describe", "read"]
-FULL_OPERATIONS = ["list", "describe", "read", "create", "update", "delete", "manage_topic"]
+FULL_OPERATIONS = ["list", "describe", "read", "create", "update", "delete", "manage_folder"]
 
 
 def grants(prefix):
     return [
-        {"topic": prefix, "scope": "subtree", "operations": READ_OPERATIONS},
-        {"topic": f"{prefix}/coach", "scope": "subtree", "operations": FULL_OPERATIONS},
+        {"folder": prefix, "scope": "subtree", "operations": READ_OPERATIONS},
+        {"folder": f"{prefix}/coach", "scope": "subtree", "operations": FULL_OPERATIONS},
     ]
 
 
@@ -24,7 +24,7 @@ def link(prefix="fitness"):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--prefix", default="fitness", help="parent topic of fitness data (default: fitness)")
+    parser.add_argument("--prefix", default="fitness", help="parent folder of fitness data (default: fitness)")
     print(link(parser.parse_args().prefix))
 
 
