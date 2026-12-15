@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "pull-up",
+  "name": "Pull-up",
+  "priority": 9,
+  "categories": [
+    "pull"
+  ],
+  "equipment": [
+    "pull-up-bar"
+  ],
+  "ref": {
+    "source": "free-exercise-db",
+    "id": "Pullups"
+  },
+  "default_load_basis": "bodyweight",
+  "enabled": true
+}

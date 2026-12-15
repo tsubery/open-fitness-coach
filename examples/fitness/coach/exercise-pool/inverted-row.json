@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "inverted-row",
+  "name": "Inverted row",
+  "priority": 5,
+  "categories": [
+    "pull"
+  ],
+  "equipment": [
+    [
+      "rings",
+      "squat-rack",
+      "suspension-trainer"
+    ]
+  ],
+  "ref": {
+    "source": "free-exercise-db",
+    "id": "Inverted_Row"
+  },
+  "default_load_basis": "bodyweight",
+  "enabled": true
+}

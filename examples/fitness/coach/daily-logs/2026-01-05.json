@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "date": "2026-01-05",
+  "checkin": {
+    "reported_sleep_score": 79,
+    "refreshed": 4,
+    "muscle_recovery": "Recovered",
+    "conditions": {
+      "Left elbow": "Fine"
+    }
+  },
+  "sessions": [
+    {
+      "id": "2026-01-05-1",
+      "type": "pull",
+      "status": "completed",
+      "location_id": "downtown-gym",
+      "blocks": [
+        {
+          "id": "a",
+          "rounds": 3,
+          "rest_seconds": 45,
+          "exercises": [
+            {
+              "exercise_id": "cable-row",
+              "target": {
+                "reps_min": 8,
+                "reps_max": 12,
+                "load": 30,
+            "load_unit": "kg",
+                "load_basis": "total-external",
+                "rir": 2
+              }
+            },
+            {
+              "exercise_id": "back-extension",
+              "target": {
+                "reps_min": 10,
+                "reps_max": 15,
+                "load_basis": "bodyweight"
+              }
+            }
+          ]
+        }
+      ],
+      "sets": [
+        {
+          "id": "2026-01-05-1-s1",
+          "exercise_id": "cable-row",
+          "name": "Seated cable row",
+          "block": "a",
+          "round": 1,
+          "load": 30,
+            "load_unit": "kg",
+          "load_basis": "total-external",
+          "reps": 10,
+          "rir": 2
+        },
+        {
+          "id": "2026-01-05-1-s2",
+          "exercise_id": "back-extension",
+          "name": "Roman chair back extension",
+          "block": "a",
+          "round": 1,
+          "load": null,
+          "load_basis": "bodyweight",
+          "reps": 12,
+          "rir": null
+        }
+      ],
+      "intensity": "medium",
+      "duration_minutes": 20,
+      "exhaustion": 2,
+      "notes": "Stopped after one round: short on time."
+    }
+  ]
+}

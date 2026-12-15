@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "plank",
+  "name": "Plank",
+  "priority": 5,
+  "categories": [
+    "core"
+  ],
+  "ref": {
+    "source": "free-exercise-db",
+    "id": "Plank"
+  },
+  "default_load_basis": "bodyweight",
+  "enabled": true
+}

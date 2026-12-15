@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "home",
+  "name": "Home garage",
+  "kind": "home",
+  "equipment": [
+    "pull-up-bar",
+    "rings",
+    "dumbbells",
+    "bench",
+    "bands",
+    "mat"
+  ],
+  "weights": {
+    "dumbbells": {
+      "unit": "lb",
+      "min": 5,
+      "max": 52.5,
+      "step": 2.5
+    }
+  }
+}

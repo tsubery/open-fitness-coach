@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "cable-row",
+  "name": "Seated cable row",
+  "priority": 8,
+  "categories": [
+    "pull"
+  ],
+  "equipment": [
+    "cable"
+  ],
+  "ref": {
+    "source": "free-exercise-db",
+    "id": "Seated_Cable_Rows"
+  },
+  "default_load_basis": "total-external",
+  "enabled": true
+}

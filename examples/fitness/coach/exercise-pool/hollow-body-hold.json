@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "hollow-body-hold",
+  "name": "Hollow body hold",
+  "priority": 6,
+  "categories": [
+    "core"
+  ],
+  "muscles": {
+    "primary": [
+      "abdominals"
+    ]
+  },
+  "default_load_basis": "bodyweight",
+  "cues": "Lower back pressed into the floor; lower arms and legs only as far as that holds.",
+  "enabled": true
+}

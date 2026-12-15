@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "threshold-intervals",
+  "name": "Threshold intervals",
+  "priority": 6,
+  "categories": [
+    "ride-hard"
+  ],
+  "equipment": [
+    [
+      "bike",
+      "air-bike"
+    ]
+  ],
+  "enabled": true,
+  "cues": "3-4 x 8 min at RPE 7-8, 4 min easy between; 10 min warm-up, 5 min cool-down."
+}

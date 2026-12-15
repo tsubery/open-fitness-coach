@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "ankle-rock",
+  "name": "Ankle rocks",
+  "priority": 5,
+  "categories": [
+    "mobility"
+  ],
+  "muscles": {
+    "primary": [
+      "calves"
+    ]
+  },
+  "cues": "Half-kneeling, drive the front knee over the toes with the heel down.",
+  "enabled": true
+}

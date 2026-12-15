@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "preferences.schema.json",
+  "title": "Athlete preferences",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "timezone": {
+      "description": "IANA zone; daily logs are keyed by local date in this zone.",
+      "type": "string",
+      "minLength": 1
+    },
+    "load_unit": {
+      "description": "Unit the coach logs and discusses loads in. Equipment in the other unit is converted.",
+      "enum": [
+        "kg",
+        "lb"
+      ]
+    },
+    "default_location_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "training": {
+      "type": "object",
+      "properties": {
+        "style": {
+          "description": "Style file name without extension: fitness/coach/styles/<style>.md in the athlete's data, else styles/<style>.md in this repository.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "session_minutes": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 240
+        },
+        "sessions_per_week": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 14
+        },
+        "notes": {
+          "description": "Free-form likes, dislikes and constraints.",
+          "type": "string"
+        }
+      }
+    },
+    "benchmarks": {
+      "description": "Measured values styles use to set intensity. Leave out anything not actually measured.",
+      "type": "object",
+      "properties": {
+        "ftp_w": {
+          "description": "Functional threshold power.",
+          "type": "number",
+          "minimum": 0
+        },
+        "max_hr_bpm": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "timezone"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "indoor-cycling-class",
+  "name": "Indoor cycling class",
+  "priority": 5,
+  "categories": [
+    "ride-hard"
+  ],
+  "equipment": [
+    "bike"
+  ],
+  "enabled": true,
+  "notes": "Instructor-led; log the whole class as one set."
+}

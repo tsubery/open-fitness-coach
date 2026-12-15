@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "default_priority": 5,
+  "weekly_recency_multiplier": 1.5,
+  "never_performed_days": 7
+}

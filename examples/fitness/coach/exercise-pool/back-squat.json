@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "back-squat",
+  "name": "Back squat",
+  "priority": 6,
+  "categories": [
+    "legs",
+    "legs-back-loaded"
+  ],
+  "equipment": [
+    "barbell",
+    "plates",
+    "squat-rack"
+  ],
+  "ref": {
+    "source": "free-exercise-db",
+    "id": "Barbell_Squat"
+  },
+  "default_load_basis": "total-external",
+  "enabled": true
+}

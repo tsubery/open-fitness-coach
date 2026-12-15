@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "date": "2026-01-05",
+  "source": "synthetic",
+  "source_ref": "demo-only",
+  "sleep_score": 80,
+  "sleep_minutes": 440,
+  "resting_hr_bpm": 58
+}

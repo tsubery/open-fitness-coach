@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "exercise.schema.json",
+  "title": "Exercise in the athlete's pool",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "categories": {
+      "description": "Selection categories used by training styles, e.g. push, pull, legs, posterior-chain, core, mobility.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "equipment": {
+      "description": "Every item is required. A nested array means any one of its tags satisfies that item. Empty or absent means no equipment.",
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "minItems": 2,
+            "uniqueItems": true
+          }
+        ]
+      }
+    },
+    "muscles": {
+      "description": "Free-exercise-db muscle names. Optional when ref is set, since the cached catalog entry has them.",
+      "type": "object",
+      "properties": {
+        "primary": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "abdominals",
+              "abductors",
+              "adductors",
+              "biceps",
+              "calves",
+              "chest",
+              "forearms",
+              "glutes",
+              "hamstrings",
+              "lats",
+              "lower back",
+              "middle back",
+              "neck",
+              "quadriceps",
+              "shoulders",
+              "traps",
+              "triceps"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "secondary": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "abdominals",
+              "abductors",
+              "adductors",
+              "biceps",
+              "calves",
+              "chest",
+              "forearms",
+              "glutes",
+              "hamstrings",
+              "lats",
+              "lower back",
+              "middle back",
+              "neck",
+              "quadriceps",
+              "shoulders",
+              "traps",
+              "triceps"
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "ref": {
+      "description": "Link to an external catalog entry with instructions and muscles.",
+      "type": "object",
+      "properties": {
+        "source": {
+          "const": "free-exercise-db"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "default_load_basis": {
+      "enum": [
+        "total-external",
+        "per-hand",
+        "bodyweight",
+        "assistance",
+        "unspecified"
+      ]
+    },
+    "cues": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "categories"
+  ]
+}

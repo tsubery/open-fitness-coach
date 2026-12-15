@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "single-leg-rdl",
+  "name": "Single-leg RDL",
+  "priority": 6,
+  "categories": [
+    "legs",
+    "posterior-chain"
+  ],
+  "equipment": [
+    [
+      "dumbbells",
+      "kettlebells"
+    ]
+  ],
+  "muscles": {
+    "primary": [
+      "hamstrings",
+      "glutes"
+    ],
+    "secondary": [
+      "lower back"
+    ]
+  },
+  "default_load_basis": "per-hand",
+  "cues": "Hinge on the standing leg, hips square, weight in the opposite hand.",
+  "enabled": true
+}

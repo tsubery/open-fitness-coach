@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "date": "2026-01-06",
+  "checkin": {
+    "reported_sleep_score": 84,
+    "refreshed": 4,
+    "muscle_recovery": "Slightly sore hamstrings"
+  },
+  "sessions": [
+    {
+      "id": "2026-01-06-1",
+      "type": "ride",
+      "status": "completed",
+      "location_id": "downtown-gym",
+      "activity_ref": {
+        "source": "garmin-export",
+        "id": "demo-activity-1"
+      },
+      "sets": [
+        {
+          "id": "2026-01-06-1-s1",
+          "exercise_id": "indoor-cycling-class",
+          "name": "Indoor cycling class",
+          "duration_seconds": 2700,
+          "rpe": 8,
+          "avg_hr_bpm": 148,
+          "max_hr_bpm": 176
+        }
+      ],
+      "intensity": "high",
+      "duration_minutes": 45,
+      "exhaustion": 4
+    }
+  ]
+}

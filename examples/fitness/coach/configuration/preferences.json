@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "timezone": "Etc/UTC",
+  "load_unit": "kg",
+  "default_location_id": "home",
+  "training": {
+    "style": "daily-supersets",
+    "session_minutes": 45,
+    "sessions_per_week": 6,
+    "notes": "Prefers bodyweight pulling over machines."
+  },
+  "benchmarks": {
+    "max_hr_bpm": 185
+  }
+}

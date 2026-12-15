@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "hotel",
+  "name": "Hotel fitness room",
+  "kind": "hotel",
+  "enabled": false,
+  "equipment": [
+    "dumbbells",
+    "bench",
+    "mat"
+  ],
+  "weights": {
+    "dumbbells": {
+      "unit": "lb",
+      "available": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        40,
+        50
+      ]
+    }
+  },
+  "notes": "Enable when travelling."
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "hack-squat",
+  "name": "Hack squat",
+  "priority": 6,
+  "categories": [
+    "legs",
+    "legs-back-supported"
+  ],
+  "equipment": [
+    "hack-squat"
+  ],
+  "ref": {
+    "source": "free-exercise-db",
+    "id": "Hack_Squat"
+  },
+  "default_load_basis": "total-external",
+  "enabled": true
+}

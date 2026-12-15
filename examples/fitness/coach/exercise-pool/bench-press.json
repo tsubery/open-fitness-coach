@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "bench-press",
+  "name": "Bench press",
+  "priority": 8,
+  "categories": [
+    "push"
+  ],
+  "equipment": [
+    "barbell",
+    "plates",
+    "bench",
+    "squat-rack"
+  ],
+  "ref": {
+    "source": "free-exercise-db",
+    "id": "Barbell_Bench_Press_-_Medium_Grip"
+  },
+  "default_load_basis": "total-external",
+  "enabled": true
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "back-extension",
+  "name": "Roman chair back extension",
+  "priority": 6,
+  "categories": [
+    "posterior-chain"
+  ],
+  "equipment": [
+    "roman-chair"
+  ],
+  "ref": {
+    "source": "free-exercise-db",
+    "id": "Hyperextensions_Back_Extensions"
+  },
+  "default_load_basis": "bodyweight",
+  "enabled": true
+}

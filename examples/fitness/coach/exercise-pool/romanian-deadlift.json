@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "romanian-deadlift",
+  "name": "Romanian deadlift",
+  "priority": 7,
+  "categories": [
+    "legs",
+    "posterior-chain"
+  ],
+  "equipment": [
+    "barbell",
+    "plates"
+  ],
+  "ref": {
+    "source": "free-exercise-db",
+    "id": "Romanian_Deadlift"
+  },
+  "default_load_basis": "total-external",
+  "enabled": true
+}

@@ -1,0 +1,460 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "daily-log.schema.json",
+  "title": "One local day: check-in and sessions",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "checkin": {
+      "type": "object",
+      "properties": {
+        "reported_sleep_score": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "refreshed": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "muscle_recovery": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conditions": {
+          "description": "Body part or symptom to the athlete's description. Unlisted parts are unknown, not fine.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "sessions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "description": "Day type from the training style, e.g. push, pull, rest.",
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "planned",
+              "in_progress",
+              "completed",
+              "cancelled"
+            ]
+          },
+          "location_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "activity_ref": {
+            "description": "The same workout as recorded by a wearable, so analysis counts it once.",
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "source",
+              "id"
+            ]
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "rounds": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "rest_seconds": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "exercises": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "exercise_id": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                      },
+                      "target": {
+                        "type": "object",
+                        "properties": {
+                          "reps_min": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "reps_max": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "duration_seconds": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "load": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "load_unit": {
+                            "enum": [
+                              "kg",
+                              "lb"
+                            ]
+                          },
+                          "load_basis": {
+                            "enum": [
+                              "total-external",
+                              "per-hand",
+                              "bodyweight",
+                              "assistance",
+                              "unspecified"
+                            ]
+                          },
+                          "rir": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "rpe": {
+                            "description": "Rating of perceived exertion, 0-10.",
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 10
+                          },
+                          "power_w": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "cadence_rpm": {
+                            "type": "number",
+                            "minimum": 0
+                          }
+                        },
+                        "additionalProperties": false,
+                        "if": {
+                          "properties": {
+                            "load": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "load"
+                          ]
+                        },
+                        "then": {
+                          "required": [
+                            "load_unit"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "exercise_id"
+                    ]
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "id",
+                "exercises"
+              ]
+            }
+          },
+          "sets": {
+            "type": "array",
+            "items": {
+              "description": "A set the athlete reported completing. Plans belong in blocks, never here.",
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "exercise_id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "name": {
+                  "description": "Exercise name at the time of logging.",
+                  "type": "string",
+                  "minLength": 1
+                },
+                "block": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "round": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "load": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "load_unit": {
+                  "description": "Unit of load, recorded per set so a later change of preference does not reinterpret history.",
+                  "enum": [
+                    "kg",
+                    "lb"
+                  ]
+                },
+                "load_basis": {
+                  "enum": [
+                    "total-external",
+                    "per-hand",
+                    "bodyweight",
+                    "assistance",
+                    "unspecified"
+                  ]
+                },
+                "reps": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "reps_basis": {
+                  "enum": [
+                    "total",
+                    "per-side"
+                  ]
+                },
+                "duration_seconds": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "rir": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "rpe": {
+                  "anyOf": [
+                    {
+                      "description": "Rating of perceived exertion, 0-10.",
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "distance_m": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "avg_hr_bpm": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "max_hr_bpm": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "avg_power_w": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "cadence_rpm": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "resistance": {
+                  "anyOf": [
+                    {
+                      "description": "Machine-specific resistance level; only comparable on the same machine.",
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "import_key": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "exercise_id"
+              ],
+              "if": {
+                "properties": {
+                  "load": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "load"
+                ]
+              },
+              "then": {
+                "required": [
+                  "load_unit"
+                ]
+              }
+            }
+          },
+          "intensity": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "length": {
+            "enum": [
+              "short",
+              "medium",
+              "long"
+            ]
+          },
+          "duration_minutes": {
+            "type": "number",
+            "minimum": 0
+          },
+          "exhaustion": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "joint_response": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "status",
+          "sets"
+        ]
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "date",
+    "sessions"
+  ]
+}
