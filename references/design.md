@@ -36,7 +36,7 @@ Tags are free-form, so users can add their own machines. Prefer these so pools a
 Pool entries are anything the coach selects with weighted recency, not only single exercises: indoor-cycling ride workouts such as threshold intervals are pool entries too.
 
 ## Sessions, blocks and sets
-A session's `blocks` hold the plan: which exercises are paired, rounds, rest and per-exercise targets. `sets` hold only what the athlete reported completing, each with a stable ID and a `block`/`round` reference back to the plan. Comparing the two drives progression and shows where a session was cut short.
+A session's `blocks` hold the plan: which exercises are paired, rounds, rest and per-exercise targets. `sets` hold only what the athlete reported completing, each with a stable ID and a `block`/`round` reference back to the plan. Comparing the two drives progression and shows where a session was cut short. A set whose exercise couldn't be identified omits `exercise_id` and describes itself in `name` and `notes`; it counts as training but not toward any exercise's selection history. `record_type` marks reports that aren't ordinary sets: `activity-report` for a whole activity such as a class, `partial-report` when key details are unknown.
 
 `load` is external load, never body mass, in the set's own `load_unit`; the unit is stored per set so changing the preference later does not reinterpret history, and analysis converts as needed. `load_basis` says what it measures: `total-external`, `per-hand`, `bodyweight` (no external load), `assistance` (band or machine assistance, as a positive number) or `unspecified`. For unilateral work record `reps_basis: "per-side"`.
 

@@ -57,7 +57,9 @@ def last_performed(root, today):
             if session["status"] in ("planned", "cancelled"):
                 continue
             for logged_set in session["sets"]:
-                exercise_id = logged_set["exercise_id"]
+                exercise_id = logged_set.get("exercise_id")
+                if exercise_id is None:
+                    continue
                 last[exercise_id] = max(day, last.get(exercise_id, day))
     return last
 

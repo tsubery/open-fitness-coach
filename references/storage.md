@@ -1,8 +1,11 @@
 # Storage adapters
-## Local (default)
-Use a user-approved private directory outside the public repo. Read current document before editing. Reuse daily/session IDs; append only explicitly completed sets; use a stable set ID generated once per reported set (and import key if applicable). A repeated tool retry with same ID is idempotent; never dedupe genuinely distinct identical sets by load/reps alone. Corrections modify target IDs. Validate before write, write a temporary file in the same directory and atomically replace; serialize writers with a lock or single-writer assumption. Reread and compare intended changes. On conflict reconcile rather than blindly overwrite. Report unsaved changes and retry safely. Keep logs editable. Back up privately; no automatic destructive actions.
+## Local files (default)
+Use `data/` in the repository clone, which git ignores, or another directory the athlete chooses. Never stage or commit athlete data. Read current document before editing. Reuse daily/session IDs; append only explicitly completed sets; use a stable set ID generated once per reported set (and import key if applicable). A repeated tool retry with same ID is idempotent; never dedupe genuinely distinct identical sets by load/reps alone. Corrections modify target IDs. Validate before write, write a temporary file in the same directory and atomically replace; serialize writers with a lock or single-writer assumption. Reread and compare intended changes. On conflict reconcile rather than blindly overwrite. Report unsaved changes and retry safely. Keep logs editable. Back up privately; no automatic destructive actions.
 
-## Homefolder MCP
+## Other storage (optional)
+Any storage the agent can list, read, create and update files in works: an MCP file server, or a directory synced by another tool. Keep the same layout and filenames as local files. Write rules above still apply; where the storage offers revisions or ETags, use them to detect conflicting writes, and otherwise reread before and after each write. If the storage can't update files in place, say so and keep the records locally instead.
+
+## Homefolder MCP (optional)
 [Homefolder](https://homefolder.ai/) stores the same JSON files as documents in folders, served over MCP at the athlete's tenant origin (`https://<name>.homefolder.ai/mcp`), so chat apps on a phone can log sets mid-workout. Local directories map one-to-one to folders: `fitness/coach/daily-logs/2026-01-05.json` is document `2026-01-05.json` in folder `fitness/coach/daily-logs`. Reference: https://homefolder.ai/llms.txt. Take tool names and argument schemas from `tools/list`; the client may prefix them.
 
 ### Access

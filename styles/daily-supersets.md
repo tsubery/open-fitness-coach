@@ -13,9 +13,9 @@ Suits people who like training most days, prefer moderate sessions to long ones,
 ## Session
 - Fit inside `training.session_minutes` including warm-up. Two to four superset blocks is typical.
 - A block pairs one main exercise with a partner, 2–3 rounds, 30–60 seconds rest between exercises. Use longer rests for heavy strength work.
-- Pull days pair pulling (`pull`) with posterior chain (`posterior-chain`) or leg work where the back holds the load (`legs-back-loaded`): for example cable row with Roman chair back extensions, inverted rows with Romanian deadlifts, pull-ups with back squats.
-- Push days pair pushing (`push`) with core (`core`) or leg work where a machine or pad supports the back (`legs-back-supported`): for example bench press with hollow body holds, push-ups with reverse crunches, overhead press with hack squats or leg presses.
-- Leg exercises go by what the back does, not by which leg muscles work. A bar on the shoulders, a front rack or a goblet hold makes the back work, so the exercise belongs with pulling; hack squats, leg presses and leg extensions isolate the legs, so they fit push days. When an exercise is unclear, ask the athlete and tag it their way.
+- Pull days pair pulling (`pull`) with posterior chain (`posterior-chain`) or leg work that also works the back hard (`legs-back-intensive`): for example cable row with Roman chair back extensions, inverted rows with Romanian deadlifts, pull-ups with back squats.
+- Push days pair pushing (`push`) with core (`core`) or leg work that leaves the back mostly idle (`legs-back-light`): for example bench press with hollow body holds, push-ups with reverse crunches, overhead press with leg presses or walking lunges.
+- Leg exercises go by how hard they work the back, not by which leg muscles they train. A bar on the shoulders, a front rack or a goblet hold makes the back work hard, so those belong with pulling. Machines, lunges, split squats, step-ups, and calf and tibialis work barely involve the back, so they fit push days. When an exercise is unclear, ask the athlete and tag it their way.
 - Fit `mobility` drills into rests or finish with them, especially for areas the athlete reports as stiff.
 
 ## Effort and progression
@@ -26,11 +26,11 @@ The workload must leave the athlete able to train again tomorrow.
 
 ## Adjusting to recovery
 - Poor sleep or low refreshment: keep the day type, drop to 2 rounds, lighter loads, more mobility.
-- Sore posterior chain or lower back: a push day with core or back-supported leg work is fine; postpone hinges and back-loaded squats.
+- Sore posterior chain or lower back: a push day with core or back-light leg work is fine; postpone hinges and back-intensive squats.
 - Joint irritation: substitute a variation that doesn't provoke it, or move that day's emphasis to mobility.
 
 ## Logging
 One set per exercise per round, with `block` and `round`. Holds use `duration_seconds`. Record reps in reserve when reported.
 
 ## Categories used
-`push`, `pull`, `posterior-chain`, `legs-back-loaded`, `legs-back-supported`, `core`, `mobility`. Tag leg exercises with `legs` as well so other styles can use them.
+`push`, `pull`, `posterior-chain`, `legs-back-intensive`, `legs-back-light`, `core`, `mobility`. Tag leg exercises with `legs` as well so other styles can use them.

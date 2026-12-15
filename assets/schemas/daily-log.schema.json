@@ -104,8 +104,9 @@
               "type": "object",
               "properties": {
                 "id": {
+                  "description": "Block label, such as A, B or Finisher.",
                   "type": "string",
-                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                  "minLength": 1
                 },
                 "rounds": {
                   "type": "integer",
@@ -219,6 +220,7 @@
                   "minLength": 1
                 },
                 "exercise_id": {
+                  "description": "Pool exercise ID. Omit when the exercise couldn't be identified; name and notes then describe it.",
                   "type": "string",
                   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
                 },
@@ -228,8 +230,9 @@
                   "minLength": 1
                 },
                 "block": {
+                  "description": "Block label, such as A, B or Finisher.",
                   "type": "string",
-                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                  "minLength": 1
                 },
                 "round": {
                   "type": "integer",
@@ -387,11 +390,17 @@
                 "import_key": {
                   "type": "string",
                   "minLength": 1
+                },
+                "record_type": {
+                  "description": "Absent for an ordinary completed set. activity-report: a whole activity such as a class, without set details. partial-report: done, but key details are unknown.",
+                  "enum": [
+                    "activity-report",
+                    "partial-report"
+                  ]
                 }
               },
               "required": [
-                "id",
-                "exercise_id"
+                "id"
               ],
               "if": {
                 "properties": {
@@ -407,7 +416,19 @@
                 "required": [
                   "load_unit"
                 ]
-              }
+              },
+              "anyOf": [
+                {
+                  "required": [
+                    "exercise_id"
+                  ]
+                },
+                {
+                  "required": [
+                    "name"
+                  ]
+                }
+              ]
             }
           },
           "intensity": {

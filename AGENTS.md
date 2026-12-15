@@ -9,10 +9,10 @@ Decide which of two jobs the user wants. If they ask to train, check in, plan, l
 Read [SKILL.md](SKILL.md) and follow it; it links the references you need when you need them.
 
 ### Where the athlete's data lives
-- **Homefolder:** if Homefolder MCP tools are connected (`list_folders`, `read_document` and so on, possibly prefixed), keep the data in folder `fitness/coach` and follow the Homefolder section of [storage](references/storage.md).
-- **Local files:** otherwise ask where to keep the data. Suggest a directory outside this repository, such as `~/fitness-data`; records go under `<root>/fitness/coach/`, laid out as in [design](references/design.md).
+- **Local files (default):** keep the data in `data/` in this repository, which git ignores, unless the athlete names another directory. Records go under `<root>/fitness/coach/`, laid out as in [design](references/design.md). Remind the athlete once that deleting the clone deletes their records, so they should back up `data/`.
+- **Cloud storage, if the athlete set it up:** when Homefolder MCP tools are connected (`list_folders`, `read_document` and so on, possibly prefixed), keep the data in folder `fitness/coach` and follow the Homefolder section of [storage](references/storage.md). When another MCP file server is connected, ask the athlete whether to keep their records there, and follow the "Other storage" section of [storage](references/storage.md). Never move existing records between storages without asking.
 
-`examples/` is synthetic demonstration data. Never coach from it, copy its records into the athlete's data, or write the athlete's data into this repository.
+`examples/` is synthetic demonstration data. Never coach from it or copy its records into the athlete's data. Outside `data/`, never write the athlete's data into this repository, and never commit or stage anything under `data/`.
 
 ### First run
 If the athlete has no `configuration/preferences.json`, set up before the first session. Ask in a few grouped questions, offer defaults, and skip anything they don't know:
