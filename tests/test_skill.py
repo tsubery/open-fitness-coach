@@ -1,4 +1,3 @@
-import base64
 import json
 import os
 import random
@@ -6,6 +5,7 @@ import sys
 import unittest
 from datetime import date
 from pathlib import Path
+from urllib.parse import parse_qs
 
 try:
     import jsonschema
@@ -94,17 +94,19 @@ class StyleTests(unittest.TestCase):
 
 
 class HomefolderLinkTests(unittest.TestCase):
+    def params(self, **kwargs):
+        return parse_qs(homefolder_link.link(**kwargs).split("?", 1)[1], strict_parsing=True)
+
     def grants(self, **kwargs):
-        encoded = homefolder_link.link(**kwargs).split("request=template.", 1)[1]
-        payload = json.loads(base64.urlsafe_b64decode(encoded + "=" * (-len(encoded) % 4)))
-        return {g["folder"]: g for g in payload["grants"]}
+        details = json.loads(self.params(**kwargs)["authorization_details"][0])
+        return {d["folder"]: d for d in details}
 
     def test_reads_all_fitness_data_and_manages_coach_data(self):
         grants = self.grants()
-        self.assertEqual(grants["fitness"]["scope"], "subtree")
-        self.assertNotIn("create", grants["fitness"]["operations"])
-        self.assertEqual(grants["fitness/coach"]["scope"], "subtree")
-        self.assertIn("delete", grants["fitness/coach"]["operations"])
+        self.assertTrue(grants["fitness"]["subtree"])
+        self.assertNotIn("create", grants["fitness"]["actions"])
+        self.assertTrue(grants["fitness/coach"]["subtree"])
+        self.assertIn("delete", grants["fitness/coach"]["actions"])
 
     def test_prefix(self):
         self.assertEqual(set(self.grants(prefix="health")), {"health", "health/coach"})
@@ -112,16 +114,18 @@ class HomefolderLinkTests(unittest.TestCase):
     def test_readme_link_is_current(self):
         self.assertIn(homefolder_link.link(), (ROOT / "README.md").read_text())
 
-    def test_payload_matches_homefolder_template(self):
-        encoded = homefolder_link.link().split("request=template.", 1)[1]
-        payload = json.loads(base64.urlsafe_b64decode(encoded + "=" * (-len(encoded) % 4)))
-        self.assertEqual(set(payload), {"name", "grants"})
-        self.assertRegex(payload["name"], r"^[A-Za-z0-9 .,:;_/()\[\]@#&+'-]{1,120}$")
-        self.assertLessEqual(len("template." + encoded), 6000)
+    def test_link_matches_homefolder_authorization_details(self):
+        query = homefolder_link.link().split("?", 1)[1]
+        params = self.params()
+        self.assertEqual(set(params), {"name", "authorization_details"})
+        [name] = params["name"]
+        self.assertRegex(name, r"^[A-Za-z0-9 .,:;_/()\[\]@#&+'-]{1,120}$")
+        self.assertLessEqual(len(query), 6000)
         operations = {"list", "describe", "read", "create", "update", "delete", "manage_folder"}
-        for grant in payload["grants"]:
-            self.assertEqual(set(grant), {"folder", "scope", "operations"})
-            self.assertLessEqual(set(grant["operations"]), operations)
+        for detail in json.loads(params["authorization_details"][0]):
+            self.assertEqual(detail["type"], "homefolder_folder")
+            self.assertLessEqual(set(detail), {"type", "folder", "subtree", "actions"})
+            self.assertLessEqual(set(detail["actions"]), operations)
 
 
 @unittest.skipIf(jsonschema is None, "pip install jsonschema to validate examples")

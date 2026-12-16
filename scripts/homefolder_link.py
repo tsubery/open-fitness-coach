@@ -1,25 +1,24 @@
 #!/usr/bin/env python3
 """Print a Homefolder link that requests a token for the coach. Standard library only."""
 import argparse
-import base64
 import json
+from urllib.parse import urlencode
 
-REQUEST_URL = "https://homefolder.ai/dashboard/permissions/request?request=template."
+REQUEST_URL = "https://homefolder.ai/dashboard/permissions/request?"
 READ_OPERATIONS = ["list", "describe", "read"]
 FULL_OPERATIONS = ["list", "describe", "read", "create", "update", "delete", "manage_folder"]
 
 
-def grants(prefix):
+def authorization_details(prefix):
     return [
-        {"folder": prefix, "scope": "subtree", "operations": READ_OPERATIONS},
-        {"folder": f"{prefix}/coach", "scope": "subtree", "operations": FULL_OPERATIONS},
+        {"type": "homefolder_folder", "folder": prefix, "subtree": True, "actions": READ_OPERATIONS},
+        {"type": "homefolder_folder", "folder": f"{prefix}/coach", "subtree": True, "actions": FULL_OPERATIONS},
     ]
 
 
 def link(prefix="fitness"):
-    payload = {"name": "Open Fitness Coach", "grants": grants(prefix)}
-    encoded = base64.urlsafe_b64encode(json.dumps(payload, separators=(",", ":")).encode())
-    return REQUEST_URL + encoded.decode().rstrip("=")
+    details = json.dumps(authorization_details(prefix), separators=(",", ":"))
+    return REQUEST_URL + urlencode({"name": "Open Fitness Coach", "authorization_details": details})
 
 
 def main():
