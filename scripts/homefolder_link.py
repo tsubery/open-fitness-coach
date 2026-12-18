@@ -5,8 +5,8 @@ import json
 from urllib.parse import urlencode
 
 REQUEST_URL = "https://homefolder.ai/dashboard/permissions/request?"
-READ_OPERATIONS = ["list", "describe", "read"]
-FULL_OPERATIONS = ["list", "describe", "read", "create", "update", "delete", "manage_folder"]
+READ_OPERATIONS = ["list", "read"]
+FULL_OPERATIONS = ["list", "read", "create", "modify", "manage"]
 
 
 def authorization_details(prefix):

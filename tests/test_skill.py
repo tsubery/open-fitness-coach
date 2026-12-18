@@ -104,9 +104,9 @@ class HomefolderLinkTests(unittest.TestCase):
     def test_reads_all_fitness_data_and_manages_coach_data(self):
         grants = self.grants()
         self.assertTrue(grants["fitness"]["subtree"])
-        self.assertNotIn("create", grants["fitness"]["actions"])
+        self.assertEqual(grants["fitness"]["actions"], ["list", "read"])
         self.assertTrue(grants["fitness/coach"]["subtree"])
-        self.assertIn("delete", grants["fitness/coach"]["actions"])
+        self.assertEqual(grants["fitness/coach"]["actions"], ["list", "read", "create", "modify", "manage"])
 
     def test_prefix(self):
         self.assertEqual(set(self.grants(prefix="health")), {"health", "health/coach"})
@@ -121,7 +121,7 @@ class HomefolderLinkTests(unittest.TestCase):
         [name] = params["name"]
         self.assertRegex(name, r"^[A-Za-z0-9 .,:;_/()\[\]@#&+'-]{1,120}$")
         self.assertLessEqual(len(query), 6000)
-        operations = {"list", "describe", "read", "create", "update", "delete", "manage_folder"}
+        operations = {"list", "read", "create", "modify", "manage"}
         for detail in json.loads(params["authorization_details"][0]):
             self.assertEqual(detail["type"], "homefolder_folder")
             self.assertLessEqual(set(detail), {"type", "folder", "subtree", "actions"})
